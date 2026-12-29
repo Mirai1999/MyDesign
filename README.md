@@ -1,13 +1,13 @@
 # MyDesign
 
-一套原创、轻量、移动端优先且原生支持 **React 19 + TypeScript** 的双主题（日间 / 暗夜）UI 设计组件控件库。
+一套原创、轻量、移动端优先且兼容 **React 18 / 19 + TypeScript** 的双主题（日间 / 暗夜）UI 设计组件控件库。
 
 ---
 
 ## 核心特性
 
-- **原生 React 19 + 严格 TypeScript**：无遗留兼容层包袱，完整 ESM 产物与 `.d.ts` 类型声明（核心库 gzip 仅约 `24 KB` JS + `9 KB` CSS）。
-- **三层 Design Token 与双主题引擎**：内置校准至 WCAG AA/AAA 对比度的 **Light（日间）** 与 **Dark（暗夜）** 两套完整主题，CJK 严格 `400 / 500 / 600` 三字重，全局 `tabular-nums` 等宽数字。
+- **开箱复用 · React 18 & 19 双兼容**：标准 ESM 产物 + 完整 `.d.ts` 类型声明（核心库 gzip 仅约 `24 KB` JS + `9 KB` CSS），零业务耦合，图标依赖自动随包安装并支持 Tree-Shaking。
+- **三层 Design Token 与嵌套双主题**：内置校准至 WCAG AA/AAA 对比度的 **Light（日间）** 与 **Dark（暗夜）** 两套完整主题，支持全局切换、局部暗夜/亮色岛屿嵌套与单变量一键换肤；CJK 严格 `400 / 500 / 600` 三字重，全局 `tabular-nums` 等宽数字。
 - **Headless 底层基础设施解耦**：
   - `useViewportProfile`：5 档宽度断点 + 手机横屏矮视口 + 软键盘感知；
   - `useOverlayPosition`：统一 Portal 浮层定位、视口边界自动上下翻转与左右防溢出；
@@ -36,7 +36,7 @@
 
 ![导航、容器与媒体组件预览](docs/previews/04-navigation-media-light.png)
 
-### 5. 暗夜主题（Starfield Dark Theme）
+### 5. 暗夜主题（Dark Theme）
 
 ![暗夜主题表单控件预览](docs/previews/06-dark-theme-forms.png)
 
@@ -60,21 +60,19 @@
 
 ---
 
-## 快速使用
+## 安装与复用
 
-### 1. 本地开发与交互展厅
+### 方式 1：直接从 GitHub 安装（推荐）
+
+内置 `prepare` 构建钩子，安装时会自动编译产出 `dist/` 与类型声明：
 
 ```bash
-npm install
-npm run dev          # 启动交互式组件展厅（支持亮/暗切换）
-npm run test:run     # 运行 Vitest 单元测试
-npm run build        # 构建组件库 dist/ 与演示站 dist-demo/
-npm run screenshots  # 自动截取 docs/previews/*.png 组件预览图
+npm install github:Mirai1999/MyDesign
 ```
 
-### 2. 在其他项目中本地引用（如 `Coding_Project`）
+### 方式 2：本地目录 / Monorepo 引用
 
-在宿主项目的 `package.json` 中添加本地包依赖：
+在宿主项目的 `package.json` 中添加：
 
 ```json
 {
@@ -84,26 +82,97 @@ npm run screenshots  # 自动截取 docs/previews/*.png 组件预览图
 }
 ```
 
-在应用入口引入样式并包裹 `MyDesignProvider` 与 `ToastProvider`：
+### 快速上手
+
+在应用入口引入样式表（所有类名与变量均以 `.my-*` / `--my-*` 隔离，不侵入宿主项目全局样式）：
 
 ```tsx
 import "mydesign/styles.css";
-import { MyDesignProvider, ToastProvider, Button, Modal, toast } from "mydesign";
+import { useState } from "react";
+import {
+  MyDesignProvider,
+  ToastProvider,
+  Button,
+  Modal,
+  Input,
+  toast,
+} from "mydesign";
 
 export function App() {
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("");
+
   return (
     <MyDesignProvider defaultTheme="light">
       <ToastProvider>
-        <Button
-          variant="primary"
-          onClick={() => toast.success("已保存到本机", { actionLabel: "撤销", onAction: () => {} })}
-        >
-          保存旅程
+        <Button variant="primary" onClick={() => setOpen(true)}>
+          打开对话框
         </Button>
+
+        <Modal
+          open={open}
+          onClose={() => setOpen(false)}
+          title="新建项目"
+          footer={
+            <Button
+              variant="primary"
+              onClick={() => {
+                setOpen(false);
+                toast.success("创建成功", { actionLabel: "撤销", onAction: () => {} });
+              }}
+            >
+              确定
+            </Button>
+          }
+        >
+          <Input
+            label="名称"
+            value={name}
+            clearable
+            maxLength={30}
+            showCount
+            onChange={(e) => setName(e.target.value)}
+            onClear={() => setName("")}
+          />
+        </Modal>
       </ToastProvider>
     </MyDesignProvider>
   );
 }
+```
+
+### 主题定制与一键换肤
+
+所有视觉变量均通过 CSS Custom Properties 暴露，在你的全局样式中覆盖即可替换品牌主色（支持仅引入 `import "mydesign/tokens.css"`）：
+
+```css
+:root {
+  --my-accent: #2563eb;
+  --my-accent-hover: #1d4ed8;
+  --my-accent-soft: #eff6ff;
+  --my-accent-ink: #1e40af;
+  --my-accent-border: rgba(37, 99, 235, 0.32);
+}
+```
+
+也可以在同一页面内嵌套局部暗夜区域（不影响外层页面主题）：
+
+```tsx
+<MyDesignProvider theme="dark" applyToDocument={false} applyCanvas>
+  {/* 此区域内部组件自动呈现暗夜主题 */}
+</MyDesignProvider>
+```
+
+---
+
+## 本地开发与维护
+
+```bash
+npm install
+npm run dev          # 启动交互式组件展厅（支持亮/暗切换）
+npm run typecheck    # TypeScript 严格类型检查
+npm run test:run     # 运行 Vitest 单元测试
+npm run build        # 构建组件库 dist/ 与演示站 dist-demo/
 ```
 
 ---
@@ -123,6 +192,13 @@ MyDesign/
 ├── docs/previews/       # README 嵌入式组件实景预览图
 └── dist/                # 构建产物（ESM + .d.ts + styles.css）
 ```
+
+## 兼容性
+
+- **React**：`>= 18.0.0`（支持 React 18 & React 19）
+- **TypeScript**：`>= 5.0`
+- **构建工具**：Vite / Webpack 5 / Next.js / Rollup（标准 ESM）
+- **运行环境**：现代桌面浏览器、iOS Safari、Android Chrome / WebView
 
 ## License
 

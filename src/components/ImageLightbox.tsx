@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState, type PointerEvent, type RefObject } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, RotateCcw, X, ZoomIn, ZoomOut } from "lucide-react";
-import { useFocusTrap } from "../hooks/useFocusTrap";
+import { useFocusTrap, type FocusReturnRef } from "../hooks/useFocusTrap";
 import { usePresence } from "../hooks/usePresence";
 import { useScrollLock } from "../hooks/useScrollLock";
 
@@ -18,7 +18,7 @@ export interface ImageLightboxProps {
   index: number;
   onIndexChange: (index: number) => void;
   onClose: () => void;
-  returnFocusRef?: RefObject<HTMLElement | null>;
+  returnFocusRef?: FocusReturnRef;
 }
 
 export function ImageLightbox({

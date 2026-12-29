@@ -16,7 +16,7 @@ export {
 export type { BreakpointTier, ShellMode, ViewportProfile } from "./hooks/useViewport";
 
 export { useFocusTrap } from "./hooks/useFocusTrap";
-export type { UseFocusTrapOptions } from "./hooks/useFocusTrap";
+export type { FocusReturnRef, UseFocusTrapOptions } from "./hooks/useFocusTrap";
 
 export { useScrollLock } from "./hooks/useScrollLock";
 

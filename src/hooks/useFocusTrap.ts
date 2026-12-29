@@ -40,10 +40,14 @@ function isolateSiblings(root: HTMLElement): () => void {
   };
 }
 
+export type FocusReturnRef = {
+  readonly current: HTMLElement | null;
+};
+
 export interface UseFocusTrapOptions {
   active?: boolean;
   onEscape?: () => void;
-  returnFocusRef?: RefObject<HTMLElement | null>;
+  returnFocusRef?: FocusReturnRef;
 }
 
 export function useFocusTrap<T extends HTMLElement>({

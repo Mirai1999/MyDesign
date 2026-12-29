@@ -4,7 +4,8 @@
  * WCAG AA/AAA ink contrast, CJK 3-weight scale (400/500/600), 5-layer z-index.
  * ========================================================================== */
 
-:root {
+:root,
+[data-my-theme="light"] {
   /* Tier 1: Reference Palette */
   --my-ref-teal-50: #eaf5f4;
   --my-ref-teal-100: #d8efec;
@@ -271,7 +272,8 @@ html[data-my-keyboard="open"] {
 }
 
 @media (max-width: 767px) {
-  :root {
+  :root,
+  [data-my-theme] {
     --my-fs-title: 20px;
     --my-fs-heading: 17px;
     --my-fs-subhead: 15px;

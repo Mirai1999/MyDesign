@@ -1,7 +1,7 @@
-import { useId, useRef, type MouseEvent, type ReactNode, type RefObject } from "react";
+import { useId, useRef, type MouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
-import { useFocusTrap } from "../hooks/useFocusTrap";
+import { useFocusTrap, type FocusReturnRef } from "../hooks/useFocusTrap";
 import { usePresence } from "../hooks/usePresence";
 import { useScrollLock } from "../hooks/useScrollLock";
 import { Button, type ButtonVariant } from "./Button";
@@ -20,7 +20,7 @@ export interface ModalProps {
   closeOnBackdrop?: boolean;
   closeOnEsc?: boolean;
   hideCloseButton?: boolean;
-  returnFocusRef?: RefObject<HTMLElement | null>;
+  returnFocusRef?: FocusReturnRef;
   className?: string;
   bodyClassName?: string;
   id?: string;
@@ -148,7 +148,7 @@ export interface AlertDialogProps {
   onCancel: () => void;
   onConfirm: () => void;
   allowEsc?: boolean;
-  returnFocusRef?: RefObject<HTMLElement | null>;
+  returnFocusRef?: FocusReturnRef;
   children?: ReactNode;
   className?: string;
   id?: string;

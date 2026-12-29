@@ -17,9 +17,12 @@
 .my-root {
   font-family: var(--my-font-sans);
   color: var(--my-ink-1);
-  background: var(--my-canvas);
   font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
+}
+
+.my-root--canvas {
+  background: var(--my-canvas);
 }
 
 .my-sr-only {

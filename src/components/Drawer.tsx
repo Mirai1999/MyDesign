@@ -1,7 +1,7 @@
-import { useId, useRef, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from "react";
+import { useId, useRef, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, X } from "lucide-react";
-import { useFocusTrap } from "../hooks/useFocusTrap";
+import { useFocusTrap, type FocusReturnRef } from "../hooks/useFocusTrap";
 import { usePresence } from "../hooks/usePresence";
 import { useScrollLock } from "../hooks/useScrollLock";
 import { useSwipeDismiss } from "../hooks/useSwipeDismiss";
@@ -23,7 +23,7 @@ export interface DrawerProps {
   footer?: ReactNode;
   children: ReactNode;
   width?: number;
-  returnFocusRef?: RefObject<HTMLElement | null>;
+  returnFocusRef?: FocusReturnRef;
   className?: string;
   bodyClassName?: string;
   id?: string;

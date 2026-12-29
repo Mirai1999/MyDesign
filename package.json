@@ -1,9 +1,23 @@
 {
   "name": "mydesign",
   "version": "0.1.0",
-  "description": "MyDesign — Mobile-first, dual-theme (Daylight & Starfield) React 19 + TypeScript UI component library.",
+  "description": "MyDesign — Mobile-first, dual-theme (Light & Dark) React 18/19 + TypeScript UI component library.",
   "type": "module",
   "private": false,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mirai1999/MyDesign.git"
+  },
+  "keywords": [
+    "react",
+    "typescript",
+    "ui",
+    "component-library",
+    "design-system",
+    "mobile-first",
+    "dark-mode"
+  ],
   "sideEffects": [
     "**/*.css",
     "./src/index.ts",
@@ -17,36 +31,47 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/mydesign.js"
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": {
+      "types": "./src/styles/css.d.ts",
+      "default": "./dist/styles.css"
+    },
+    "./tokens.css": {
+      "types": "./src/styles/css.d.ts",
+      "default": "./src/styles/tokens.css"
+    }
   },
   "files": [
     "dist",
+    "src/styles/tokens.css",
+    "src/styles/css.d.ts",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5180",
+    "clean:dist": "node --input-type=module -e \"import fs from 'node:fs'; fs.rmSync('dist',{recursive:true,force:true})\"",
     "typecheck": "tsc --noEmit",
-    "build:lib": "tsc -p tsconfig.build.json && vite build --config vite.lib.config.ts",
+    "build:lib": "npm run clean:dist && tsc -p tsconfig.build.json && vite build --config vite.lib.config.ts",
     "build:demo": "vite build",
     "build": "npm run build:lib && npm run build:demo",
+    "prepare": "npm run build:lib",
     "test": "vitest",
     "test:run": "vitest run",
     "screenshots": "node scripts/capture-previews.mjs"
   },
   "peerDependencies": {
-    "lucide-react": ">=0.400.0",
-    "react": ">=19.0.0",
-    "react-dom": ">=19.0.0"
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "dependencies": {
+    "lucide-react": "^1.17.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.61.1",
     "@types/node": "^25.9.2",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.2",
     "jsdom": "^29.1.1",
-    "lucide-react": "^1.17.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "typescript": "^6.0.3",

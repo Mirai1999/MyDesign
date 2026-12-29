@@ -28,6 +28,8 @@ export interface MyDesignProviderProps {
   defaultTheme?: MyDesignTheme;
   onThemeChange?: (theme: MyDesignTheme) => void;
   applyToDocument?: boolean;
+  applyCanvas?: boolean;
+  className?: string;
   children: ReactNode;
 }
 
@@ -36,6 +38,8 @@ export function MyDesignProvider({
   defaultTheme = "light",
   onThemeChange,
   applyToDocument = true,
+  applyCanvas = false,
+  className = "",
   children,
 }: MyDesignProviderProps) {
   const [uncontrolledTheme, setUncontrolledTheme] =
@@ -73,7 +77,10 @@ export function MyDesignProvider({
 
   return (
     <ThemeContext.Provider value={value}>
-      <div className="my-root" data-my-theme={theme}>
+      <div
+        className={`my-root${applyCanvas ? " my-root--canvas" : ""}${className ? ` ${className}` : ""}`}
+        data-my-theme={theme}
+      >
         {children}
       </div>
     </ThemeContext.Provider>

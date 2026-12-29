@@ -1,7 +1,7 @@
-import { useId, useRef, type MouseEvent, type ReactNode, type RefObject } from "react";
+import { useId, useRef, type MouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Check } from "lucide-react";
-import { useFocusTrap } from "../hooks/useFocusTrap";
+import { useFocusTrap, type FocusReturnRef } from "../hooks/useFocusTrap";
 import { usePresence } from "../hooks/usePresence";
 import { useScrollLock } from "../hooks/useScrollLock";
 import { useSwipeDismiss } from "../hooks/useSwipeDismiss";
@@ -28,7 +28,7 @@ export interface ActionSheetProps {
   cancelLabel?: string;
   menuLabel?: string;
   closeOnBackdrop?: boolean;
-  returnFocusRef?: RefObject<HTMLElement | null>;
+  returnFocusRef?: FocusReturnRef;
 }
 
 export function ActionSheet({
