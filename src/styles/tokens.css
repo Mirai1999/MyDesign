@@ -1,0 +1,287 @@
+/* ==========================================================================
+ * MyDesign — 3-Tier Design Token System (Reference -> System -> Component)
+ * Built-in calibrated Light (Daylight) & Dark (Starfield) themes.
+ * WCAG AA/AAA ink contrast, CJK 3-weight scale (400/500/600), 5-layer z-index.
+ * ========================================================================== */
+
+:root {
+  /* Tier 1: Reference Palette */
+  --my-ref-teal-50: #eaf5f4;
+  --my-ref-teal-100: #d8efec;
+  --my-ref-teal-400: #43cfc6;
+  --my-ref-teal-500: #26afa7;
+  --my-ref-teal-600: #146c69;
+  --my-ref-teal-700: #0f5654;
+  --my-ref-teal-800: #0c4543;
+
+  --my-ref-amber-50: #fdf6ea;
+  --my-ref-amber-100: #f9ebd2;
+  --my-ref-amber-300: #f4cb78;
+  --my-ref-amber-600: #c5862b;
+  --my-ref-amber-700: #8f5b12;
+
+  --my-ref-violet-50: #f3f1fc;
+  --my-ref-violet-100: #e7e3f9;
+  --my-ref-violet-400: #9f96f2;
+  --my-ref-violet-600: #5b52b8;
+  --my-ref-violet-700: #43389c;
+
+  --my-ref-emerald-600: #1f7a53;
+  --my-ref-emerald-700: #15593c;
+  --my-ref-emerald-400: #4cd49c;
+
+  --my-ref-rose-500: #e0485c;
+  --my-ref-rose-600: #c0394b;
+  --my-ref-rose-700: #9e2334;
+  --my-ref-rose-300: #ff8f9c;
+
+  --my-ref-sky-600: #1d5375;
+  --my-ref-sky-300: #7cc4fa;
+
+  --my-ref-slate-0: #ffffff;
+  --my-ref-slate-50: #f8fafc;
+  --my-ref-slate-100: #f5f7fa;
+  --my-ref-slate-200: #eef2f6;
+  --my-ref-slate-300: #e2e8f0;
+  --my-ref-slate-400: #cbd5e1;
+  --my-ref-slate-500: #64748b;
+  --my-ref-slate-600: #4b5563;
+  --my-ref-slate-700: #334155;
+  --my-ref-slate-900: #111827;
+
+  /* Tier 2: System Tokens — Light Theme (Default) */
+  color-scheme: light;
+  --my-canvas: var(--my-ref-slate-100);
+  --my-surface-0: var(--my-ref-slate-200);
+  --my-surface-1: var(--my-ref-slate-0);
+  --my-surface-2: var(--my-ref-slate-50);
+  --my-surface-3: #e4eaf1;
+  --my-surface-frosted: rgba(255, 255, 255, 0.92);
+  --my-scrim: rgba(15, 23, 42, 0.48);
+
+  --my-border-subtle: rgba(15, 23, 42, 0.085);
+  --my-border-default: rgba(15, 23, 42, 0.16);
+  --my-border-strong: rgba(15, 23, 42, 0.30);
+
+  --my-ink-1: var(--my-ref-slate-900);
+  --my-ink-2: var(--my-ref-slate-600);
+  --my-ink-3: #5b6678;
+
+  --my-accent: var(--my-ref-teal-600);
+  --my-accent-hover: var(--my-ref-teal-700);
+  --my-accent-active: var(--my-ref-teal-800);
+  --my-accent-soft: var(--my-ref-teal-50);
+  --my-accent-tinted: var(--my-ref-teal-100);
+  --my-accent-ink: #0c4a47;
+  --my-accent-border: rgba(20, 108, 105, 0.32);
+  --my-accent-on: #ffffff;
+
+  --my-gold: var(--my-ref-amber-600);
+  --my-gold-ink: var(--my-ref-amber-700);
+  --my-gold-soft: var(--my-ref-amber-50);
+  --my-gold-border: rgba(197, 134, 43, 0.32);
+
+  --my-violet: var(--my-ref-violet-600);
+  --my-violet-ink: var(--my-ref-violet-700);
+  --my-violet-soft: var(--my-ref-violet-50);
+  --my-violet-border: rgba(91, 82, 184, 0.30);
+
+  --my-success: var(--my-ref-emerald-600);
+  --my-success-ink: var(--my-ref-emerald-700);
+  --my-success-soft: rgba(31, 122, 83, 0.10);
+  --my-success-border: rgba(31, 122, 83, 0.30);
+
+  --my-warning: #a16207;
+  --my-warning-ink: #7c4a03;
+  --my-warning-soft: rgba(161, 98, 7, 0.10);
+  --my-warning-border: rgba(161, 98, 7, 0.30);
+
+  --my-danger: var(--my-ref-rose-600);
+  --my-danger-hover: var(--my-ref-rose-700);
+  --my-danger-ink: var(--my-ref-rose-700);
+  --my-danger-soft: rgba(192, 57, 75, 0.09);
+  --my-danger-border: rgba(192, 57, 75, 0.34);
+  --my-danger-on: #ffffff;
+
+  --my-info: var(--my-ref-sky-600);
+  --my-info-ink: var(--my-ref-sky-600);
+  --my-info-soft: rgba(29, 83, 117, 0.09);
+  --my-info-border: rgba(29, 83, 117, 0.28);
+
+  /* High-Contrast Solid Disabled & Focus */
+  --my-disabled-bg: var(--my-ref-slate-300);
+  --my-disabled-border: var(--my-ref-slate-400);
+  --my-disabled-ink: #475569;
+
+  --my-focus-outline: var(--my-accent);
+  --my-focus-ring: 0 0 0 3px rgba(20, 108, 105, 0.22);
+
+  /* Elevation Shadows */
+  --my-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --my-shadow-card: 0 2px 12px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --my-shadow-float: 0 12px 32px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --my-shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.22), 0 4px 16px rgba(15, 23, 42, 0.08);
+
+  /* CJK-Calibrated Typography (Strict 3-Weight Scale) */
+  --my-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC",
+    "MiSans", "OPPO Sans", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei UI",
+    "Microsoft YaHei", system-ui, sans-serif;
+  --my-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+
+  --my-fw-regular: 400;
+  --my-fw-medium: 500;
+  --my-fw-semibold: 600;
+
+  --my-fs-title: 22px;
+  --my-fs-heading: 18px;
+  --my-fs-subhead: 16px;
+  --my-fs-body: 15px;
+  --my-fs-label: 14px;
+  --my-fs-caption: 13px;
+  --my-fs-micro: 12px;
+
+  --my-leading-heading: 1.38;
+  --my-leading-body: 1.6;
+  --my-leading-ui: 1.42;
+
+  /* Spacing & Radii */
+  --my-space-1: 4px;
+  --my-space-2: 8px;
+  --my-space-3: 12px;
+  --my-space-4: 16px;
+  --my-space-5: 20px;
+  --my-space-6: 24px;
+  --my-space-8: 32px;
+
+  --my-radius-xs: 6px;
+  --my-radius-sm: 8px;
+  --my-radius-md: 12px;
+  --my-radius-lg: 16px;
+  --my-radius-xl: 20px;
+  --my-radius-full: 9999px;
+
+  /* Unified 5-Layer Z-Index System */
+  --my-z-base: 1;
+  --my-z-sticky: 50;
+  --my-z-chrome: 100;
+  --my-z-popover: 150;
+  --my-z-page: 200;
+  --my-z-drawer: 300;
+  --my-z-dialog: 400;
+  --my-z-lightbox: 450;
+  --my-z-alert: 500;
+  --my-z-toast: 600;
+
+  /* Motion Curves & Durations */
+  --my-dur-instant: 110ms;
+  --my-dur-fast: 180ms;
+  --my-dur-base: 240ms;
+  --my-dur-sheet: 300ms;
+  --my-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --my-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --my-ease-spring: cubic-bezier(0.22, 1.24, 0.36, 1);
+
+  /* Safe Area & Dynamic Viewport */
+  --my-safe-top: env(safe-area-inset-top, 0px);
+  --my-safe-right: env(safe-area-inset-right, 0px);
+  --my-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --my-safe-left: env(safe-area-inset-left, 0px);
+  --my-safe-bottom-effective: var(--my-safe-bottom);
+  --my-app-height: 100vh;
+  --my-app-height: 100dvh;
+  --my-vvh: 100dvh;
+  --my-kb-inset: 0px;
+}
+
+/* Tier 2: Dark Theme (Starfield Observatory) */
+[data-my-theme="dark"] {
+  color-scheme: dark;
+  --my-canvas: #080f1e;
+  --my-surface-0: #0c162b;
+  --my-surface-1: #111e36;
+  --my-surface-2: #172745;
+  --my-surface-3: #1f3257;
+  --my-surface-frosted: rgba(17, 30, 54, 0.90);
+  --my-scrim: rgba(3, 7, 18, 0.72);
+
+  --my-border-subtle: rgba(152, 184, 232, 0.14);
+  --my-border-default: rgba(152, 184, 232, 0.24);
+  --my-border-strong: rgba(152, 184, 232, 0.42);
+
+  --my-ink-1: #f4f8ff;
+  --my-ink-2: #c2d2ec;
+  --my-ink-3: #8fa6cc;
+
+  --my-accent: #43cfc6;
+  --my-accent-hover: #58dcd3;
+  --my-accent-active: #2fb8af;
+  --my-accent-soft: rgba(67, 207, 198, 0.14);
+  --my-accent-tinted: rgba(67, 207, 198, 0.22);
+  --my-accent-ink: #7fe3dc;
+  --my-accent-border: rgba(127, 227, 220, 0.36);
+  --my-accent-on: #041716;
+
+  --my-gold: #f4cb78;
+  --my-gold-ink: #f4cb78;
+  --my-gold-soft: rgba(244, 203, 120, 0.14);
+  --my-gold-border: rgba(244, 203, 120, 0.34);
+
+  --my-violet: #9f96f2;
+  --my-violet-ink: #c4bdfb;
+  --my-violet-soft: rgba(159, 150, 242, 0.16);
+  --my-violet-border: rgba(159, 150, 242, 0.34);
+
+  --my-success: #4cd49c;
+  --my-success-ink: #75e5b7;
+  --my-success-soft: rgba(76, 212, 156, 0.14);
+  --my-success-border: rgba(76, 212, 156, 0.32);
+
+  --my-warning: #f5b942;
+  --my-warning-ink: #f8cd73;
+  --my-warning-soft: rgba(245, 185, 66, 0.14);
+  --my-warning-border: rgba(245, 185, 66, 0.34);
+
+  --my-danger: #f05a6d;
+  --my-danger-hover: #ff7183;
+  --my-danger-ink: #ff8f9c;
+  --my-danger-soft: rgba(240, 90, 109, 0.16);
+  --my-danger-border: rgba(255, 143, 156, 0.38);
+  --my-danger-on: #190508;
+
+  --my-info: #7cc4fa;
+  --my-info-ink: #9ad3fc;
+  --my-info-soft: rgba(124, 196, 250, 0.14);
+  --my-info-border: rgba(124, 196, 250, 0.32);
+
+  --my-disabled-bg: rgba(148, 173, 212, 0.14);
+  --my-disabled-border: rgba(148, 173, 212, 0.22);
+  --my-disabled-ink: #8297b8;
+
+  --my-focus-outline: #5ad4cc;
+  --my-focus-ring: 0 0 0 3px rgba(127, 227, 220, 0.28);
+
+  --my-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --my-shadow-card: 0 4px 18px rgba(0, 0, 0, 0.30);
+  --my-shadow-float: 0 16px 40px rgba(0, 0, 0, 0.48);
+  --my-shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.62);
+}
+
+html[data-my-keyboard="open"] {
+  --my-safe-bottom-effective: 0px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --my-fs-title: 20px;
+    --my-fs-heading: 17px;
+    --my-fs-subhead: 15px;
+    --my-fs-body: 14px;
+    --my-fs-label: 13.5px;
+    --my-fs-caption: 12.5px;
+    --my-fs-micro: 11.5px;
+  }
+}
+
+.my-tabular {
+  font-variant-numeric: tabular-nums;
+}
